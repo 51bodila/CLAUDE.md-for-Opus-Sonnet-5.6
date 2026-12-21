@@ -1,5 +1,7 @@
 # CLAUDE.md for Opus 5.6 and Sonnet 5.6
 
+![The new CLAUDE.md: agent rules by Anthropic engineers for Opus 5.6 and Sonnet 5.6](assets/cover.png)
+
 Most CLAUDE.md files were written for older models. This one is short, and almost every line comes from Anthropic's own guides for the 5.6 models.
 
 You get two things:
