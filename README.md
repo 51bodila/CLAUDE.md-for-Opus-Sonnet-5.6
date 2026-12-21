@@ -1,21 +1,45 @@
-# 12 Prompts for Opus 5.6 and Sonnet 5.6
+# CLAUDE.md for Opus 5.6 and Sonnet 5.6
 
-Every prompt from the article, saved as a Claude Code skill. You type a command, Claude asks for the details it needs, and then it does the job.
+Most CLAUDE.md files were written for older models. This one is short, and almost every line comes from Anthropic's own guides for the 5.6 models.
 
-There are 13 skills: the 12 prompts, plus `/pick-my-3` for when you don't know where to start.
+You get two things:
+
+- **[CLAUDE.md](CLAUDE.md)**: a short set of rules to use in place of your old ones
+- **[skills](skills)**: 12 prompts saved as Claude Code skills, plus `/pick-my-3` for when you don't know where to start
+
+With a skill, you type a command, Claude asks for the details it needs, and then it does the job.
 
 ## Install with one message
 
 Paste this into Claude Code:
 
 ```
-Install every skill from github.com/51bodila/opus-5.6-prompts into
+Install every skill from github.com/51bodila/CLAUDE.md-for-Opus-Sonnet-5.6 into
 ~/.claude/skills so I can use them in all my projects.
 Read each file before you copy it, and tell me if anything looks unsafe.
+Show me the CLAUDE.md from that repo next to mine, and change mine only
+after I say yes.
 Then show me the list of commands with one line on what each one does.
 ```
 
 If the commands don't show up, close Claude Code and open it again.
+
+## The CLAUDE.md
+
+Don't paste it on top of your old file. Clean the old one first with `/clean-my-rules`, keep your facts and your safety rules, then add these lines.
+
+| Section | What it fixes |
+| --- | --- |
+| Scope | Extra work you didn't ask for, and stopping halfway to ask |
+| Tests | Running the same tests again and again after a small fix |
+| Numbers | Wrong numbers when you ask only for the answer |
+| Reports | "Done" with the failures left out |
+| Other agents | Agents that believe everything another agent says |
+| About me and my project | Empty. Fill it in, because Claude can't guess it |
+
+Put it in `~/.claude/CLAUDE.md` to use it everywhere, or in a project folder to use it only there.
+
+Sources: [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/), [Prompting Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6), [Prompting Sonnet 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6).
 
 ## The commands
 
@@ -56,9 +80,9 @@ A skill can't run a slash command for you, and it can't open the Claude app.
 ## Install by hand
 
 ```
-git clone https://github.com/51bodila/opus-5.6-prompts.git
+git clone https://github.com/51bodila/CLAUDE.md-for-Opus-Sonnet-5.6.git
 mkdir -p ~/.claude/skills
-cp -r opus-5.6-prompts/skills/* ~/.claude/skills/
+cp -r CLAUDE.md-for-Opus-Sonnet-5.6/skills/* ~/.claude/skills/
 ```
 
 If you already have a skill with the same name, this will overwrite it. Look in `~/.claude/skills` first.
