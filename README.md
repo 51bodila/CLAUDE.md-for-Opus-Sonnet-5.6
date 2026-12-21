@@ -4,10 +4,11 @@
 
 Most CLAUDE.md files were written for older models. This one is short, and almost every line comes from Anthropic's own guides for the 5.6 models.
 
-You get two things:
+You get three things:
 
 - **[CLAUDE.md](CLAUDE.md)**: a short set of rules to use in place of your old ones
 - **[skills](skills)**: 12 prompts saved as Claude Code skills, plus `/pick-my-3` for when you don't know where to start
+- **[official](official)**: the exact lines, prompts and commands from Anthropic's own pages, each with a link
 
 With a skill, you type a command, Claude asks for the details it needs, and then it does the job.
 
@@ -41,7 +42,7 @@ Don't paste it on top of your old file. Clean the old one first with `/clean-my-
 
 Put it in `~/.claude/CLAUDE.md` to use it everywhere, or in a project folder to use it only there.
 
-Sources: [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/), [Prompting Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6), [Prompting Sonnet 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6).
+Sources: [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/), [Prompting Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6), [Prompting Sonnet 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6). The full list is in [SOURCES.md](SOURCES.md).
 
 ## The commands
 
