@@ -67,6 +67,7 @@ Sources: [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-
 | `/planted-errors` | Audits a file where you hid errors on purpose |
 | `/pick-my-3` | Asks 5 questions and picks the 3 skills that fit you |
 | `/official-guide` | Answers questions about 5.6 from Anthropic's own pages, with the exact line and the link |
+| `/update-5-6` | Checks every 3 days for updates to this repo and for new 5.6 guides and skills from Anthropic |
 
 You can add the details right after the command:
 
@@ -85,6 +86,19 @@ A skill can't run a slash command for you, and it can't open the Claude app.
 - `/fit-my-space` writes the prompt. You paste it into the Claude app, where 3D Builds works.
 
 `/low-first` will also ask you to set `/effort low` yourself.
+
+## Keep it up to date
+
+Run `/update-5-6` once and Claude turns on a check that runs every 3 days, when you open Claude Code.
+
+- It looks for changes in this repo and for new things from Anthropic about Opus 5.6 and Sonnet 5.6.
+- It asks you once: install new skills by itself, or show you first and wait for your yes.
+- It never overwrites a skill you edited, and it changes your CLAUDE.md only after your yes. Old versions go to `~/.claude/opus-5-6/backup`.
+- Only plain text skills can install by themselves. Anything with scripts, hooks or extra permissions waits for you.
+
+It adds one line to `~/.claude/settings.json`, and shows you that line first. That line only looks at a date, so it costs nothing until the 3 days are over. To stop it, run `/update-5-6 turn it off`.
+
+You need git for this.
 
 ## What Anthropic ships itself
 
@@ -129,20 +143,20 @@ Delete the folder of any skill you don't want:
 rm -r ~/.claude/skills/night-job
 ```
 
-To remove all 14 on Mac or Linux:
+Turn off the updates first with `/update-5-6 turn it off`. Then, to remove all 15 on Mac or Linux:
 
 ```
 cd ~/.claude/skills
 rm -r clean-my-rules one-mistake result-and-check low-first count-it \
   night-job search-until-dry confess-the-gaps as-far-as-it-goes \
-  fit-my-space red-pen planted-errors pick-my-3 official-guide
+  fit-my-space red-pen planted-errors pick-my-3 official-guide update-5-6
 ```
 
 On Windows, in PowerShell:
 
 ```
 cd ~/.claude/skills
-rm -r clean-my-rules, one-mistake, result-and-check, low-first, count-it, night-job, search-until-dry, confess-the-gaps, as-far-as-it-goes, fit-my-space, red-pen, planted-errors, pick-my-3, official-guide
+rm -r clean-my-rules, one-mistake, result-and-check, low-first, count-it, night-job, search-until-dry, confess-the-gaps, as-far-as-it-goes, fit-my-space, red-pen, planted-errors, pick-my-3, official-guide, update-5-6
 ```
 
 ## Licence
