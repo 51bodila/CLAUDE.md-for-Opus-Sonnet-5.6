@@ -28,6 +28,12 @@ Every page and post used in this repo. All are from Anthropic or from Anthropic 
 - https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 (Dec 21 2026): launch announcement, prices, benchmarks, holiday usage, 3D Builds.
 - https://www.anthropic.com/news/claude-opus-5-6 (not shown): announcement page with the 2x usage wording and Sonnet 5.6 effort note.
 - https://platform.claude.com/docs/en/models/opus-5-6/overview (Dec 21 2026): Opus 5.6 model page.
+- https://platform.claude.com/docs/en/models/opus-5-6/migration-guide (not shown): moving an app to Opus 5.6.
+- https://platform.claude.com/docs/en/models/sonnet-5-6/overview (Dec 21 2026): Sonnet 5.6 model page.
+- https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6 (not shown): what changed from Sonnet 5.5.
+- https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide (not shown): moving an app to Sonnet 5.6.
+- https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5-6 (not shown): the system prompt of the Claude app on Opus 5.6.
+- https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-5-6 (not shown): the same for Sonnet 5.6.
 - https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6 (not shown): breaking changes and effort notes.
 - https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6 (not shown): availability on paid plans and Claude Code.
 - https://claude.com/changelog/design-3d-parts-in-claude (Dec 21 2026): 3D Builds beta.

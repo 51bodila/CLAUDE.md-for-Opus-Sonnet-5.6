@@ -7,8 +7,8 @@ Most CLAUDE.md files were written for older models. This one is short, and almos
 You get three things:
 
 - **[CLAUDE.md](CLAUDE.md)**: a short set of rules to use in place of your old ones
-- **[skills](skills)**: 12 prompts saved as Claude Code skills, plus `/pick-my-3` for when you don't know where to start
-- **[official](official)**: the exact lines, prompts and commands from Anthropic's own pages, each with a link
+- **[skills](skills)**: 12 prompts saved as Claude Code skills, plus `/pick-my-3` for when you don't know where to start and `/official-guide`, which answers from Anthropic's own 5.6 pages
+- **[official](official)**: every prompt from Anthropic's two 5.6 guides, word for word, plus the commands, lines and posts, each with a link
 
 With a skill, you type a command, Claude asks for the details it needs, and then it does the job.
 
@@ -17,12 +17,17 @@ With a skill, you type a command, Claude asks for the details it needs, and then
 Paste this into Claude Code:
 
 ```
-Install every skill from github.com/51bodila/CLAUDE.md-for-Opus-Sonnet-5.6 into
-~/.claude/skills so I can use them in all my projects.
-Read each file before you copy it, and tell me if anything looks unsafe.
-Show me the CLAUDE.md from that repo next to mine, and change mine only
-after I say yes.
-Then show me the list of commands with one line on what each one does.
+Set up github.com/51bodila/CLAUDE.md-for-Opus-Sonnet-5.6 for me
+
+Read every file in it first, and tell me if anything looks unsafe
+
+Check my Claude Code version. If it is older than 2.1.354, tell me to run
+claude update, because Anthropic's own 5.6 commands come with that version
+
+Show me its CLAUDE.md next to mine, and change mine only after I say yes
+
+Then copy its skills into ~/.claude/skills and show me the list of commands
+with one line on what each one does
 ```
 
 If the commands don't show up, close Claude Code and open it again.
@@ -61,6 +66,7 @@ Sources: [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-
 | `/red-pen` | Makes only the changes you marked in red |
 | `/planted-errors` | Audits a file where you hid errors on purpose |
 | `/pick-my-3` | Asks 5 questions and picks the 3 skills that fit you |
+| `/official-guide` | Answers questions about 5.6 from Anthropic's own pages, with the exact line and the link |
 
 You can add the details right after the command:
 
@@ -80,6 +86,31 @@ A skill can't run a slash command for you, and it can't open the Claude app.
 
 `/low-first` will also ask you to set `/effort low` yourself.
 
+## What Anthropic ships itself
+
+Anthropic has no separate skill files for 5.6. Its own 5.6 commands are built into Claude Code, so you get them with an update:
+
+```
+claude update
+```
+
+You need 2.1.354 or newer. Then these work in Claude Code:
+
+| Command | What it does |
+| --- | --- |
+| `/doctor prompt-audit` | Finds old rules in your CLAUDE.md and skills that 5.6 no longer needs |
+| `/claude-api prompt-audit` | The same for the prompts of an app you built on the API |
+| `/claude-api harness-audit` | Checks the code around an agent for old patterns |
+| `/claude-api migrate this project to claude-opus-5-6` | Moves your app to Opus 5.6 |
+
+Don't copy `claude-api` from the `anthropics/skills` repo into your skills folder. On 22 December 2026 that copy was from 4 December, before 5.6. The one inside Claude Code is newer.
+
+For a team there is also Anthropic's Champion Kit. It is a plugin, and it is not made for 5.6 only:
+
+```
+claude plugin install champion-kit@claude-plugins-official
+```
+
 ## Install by hand
 
 ```
@@ -98,13 +129,20 @@ Delete the folder of any skill you don't want:
 rm -r ~/.claude/skills/night-job
 ```
 
-To remove all 13:
+To remove all 14 on Mac or Linux:
 
 ```
 cd ~/.claude/skills
 rm -r clean-my-rules one-mistake result-and-check low-first count-it \
   night-job search-until-dry confess-the-gaps as-far-as-it-goes \
-  fit-my-space red-pen planted-errors pick-my-3
+  fit-my-space red-pen planted-errors pick-my-3 official-guide
+```
+
+On Windows, in PowerShell:
+
+```
+cd ~/.claude/skills
+rm -r clean-my-rules, one-mistake, result-and-check, low-first, count-it, night-job, search-until-dry, confess-the-gaps, as-far-as-it-goes, fit-my-space, red-pen, planted-errors, pick-my-3, official-guide
 ```
 
 ## Licence
