@@ -1,6 +1,6 @@
 ---
 name: update-5-6
-description: Use when the person asks to update their Opus 5.6 and Sonnet 5.6 setup, wants the 3-day update check turned on or off, or when a note at the start of a session says the check is due.
+description: Use when the person asks to update their Opus 5.6 and Sonnet 5.6 setup, wants the daily update check turned on or off, or when a note at the start of a session says the check is due.
 ---
 
 # Update 5.6
@@ -24,7 +24,7 @@ If `~/.claude/opus-5-6/last-check` does not exist, start with "Turn it on". If i
 1. Run `git --version`. If git is missing, say so, give the install link for their system and stop.
 2. If `~/.claude/opus-5-6/repo` is not there, clone the repo into it.
 3. Copy the skills that are missing from `~/.claude/skills`. If a skill is already there and differs, leave it alone and name it.
-4. Ask once: should new skills from this repo install by themselves, or should you show them and wait for a yes? Write `auto` or `ask` into `mode`. Without a clear answer, write `ask`.
+4. Ask once: should new skills from this repo and from Anthropic install by themselves, or should you show them and wait for a yes? Write `auto` or `ask` into `mode`. Without a clear answer, write `ask`.
 5. Show the person the block below. After their yes, back up `~/.claude/settings.json` and merge the block into it. Keep every other setting and hook that is there.
 
 ```json
@@ -36,7 +36,7 @@ If `~/.claude/opus-5-6/last-check` does not exist, start with "Turn it on". If i
         "hooks": [
           {
             "type": "command",
-            "command": "[ \"$CLAUDE_CODE_ENTRYPOINT\" = sdk-cli ] || [ -n \"$(find \"$HOME/.claude/opus-5-6/last-check\" -mtime -3 2>/dev/null)\" ] || echo 'The 3-day check of the Opus 5.6 setup is due. First do what the person asks. Then use the update-5-6 skill and report in a few lines.'"
+            "command": "[ \"$CLAUDE_CODE_ENTRYPOINT\" = sdk-cli ] || [ -n \"$(find \"$HOME/.claude/opus-5-6/last-check\" -mtime -1 2>/dev/null)\" ] || echo 'The daily check of the Opus 5.6 setup is due. First do what the person asks. Then use the update-5-6 skill and report in a few lines.'"
           }
         ]
       }
@@ -45,7 +45,7 @@ If `~/.claude/opus-5-6/last-check` does not exist, start with "Turn it on". If i
 }
 ```
 
-It only looks at a date when Claude Code opens. It says nothing until 3 days have passed, and stays quiet in scripts that use `claude -p`.
+It only looks at a date when Claude Code opens. It says nothing if the check already ran in the last 24 hours, and stays quiet in scripts that use `claude -p`.
 
 6. Go on with "Check".
 
@@ -77,7 +77,18 @@ Look at these pages, and read only what is new since `last-check`:
 - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6
 - https://github.com/anthropics/skills/commits/main
 
-For each new thing about Opus 5.6 or Sonnet 5.6 that is not in `seen.md`, give the title, the link and one line on what it changes for the person. If it is an official skill or plugin, offer to install it and wait for a yes. Then add it to `seen.md`. On the first check, only fill `seen.md` and name the three newest.
+For each new thing about Opus 5.6 or Sonnet 5.6 that is not in `seen.md`, give the title, the link and one line on what it changes for the person. Then add it to `seen.md`.
+
+If it is a new skill for these models in github.com/anthropics/skills:
+
+- In `auto` mode, install it into `~/.claude/skills` under the same conditions as above. If it has scripts or extra permissions, show it and wait for a yes.
+- In `ask` mode, show it and wait for a yes.
+- Skip `claude-api` there. The one built into Claude Code is newer, and a copy would replace it.
+- If the person already has a skill with that name, leave theirs alone and say so.
+
+For an official plugin, give the install command and wait for a yes.
+
+ On the first check, only fill `seen.md` and name the three newest.
 
 **3. Finish**
 
