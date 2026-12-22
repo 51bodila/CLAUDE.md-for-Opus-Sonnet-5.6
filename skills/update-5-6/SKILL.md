@@ -81,16 +81,19 @@ For each new thing about Opus 5.6 or Sonnet 5.6 that is not in `seen.md`, give t
 
 If it is a new skill for these models in github.com/anthropics/skills:
 
-- In `auto` mode, install it into `~/.claude/skills` under the same conditions as above. If it has scripts or extra permissions, show it and wait for a yes.
+- Clone github.com/anthropics/skills into a temporary folder and read the whole skill there.
+- In `auto` mode, install it into `~/.claude/skills` under the same conditions as above. A `LICENSE.txt` next to the `.md` files is fine, copy it too. If it has scripts or extra permissions, show it and wait for a yes.
 - In `ask` mode, show it and wait for a yes.
 - Skip `claude-api` there. The one built into Claude Code is newer, and a copy would replace it.
 - If the person already has a skill with that name, leave theirs alone and say so.
 
 For an official plugin, give the install command and wait for a yes.
 
- On the first check, only fill `seen.md` and name the three newest.
+On the first check, only fill `seen.md` and name the three newest.
 
 **3. Finish**
+
+If the block in `~/.claude/settings.json` still says `-mtime -3`, it is the old check that runs every 3 days. Offer the daily block from "Turn it on" and replace the old one only after a yes.
 
 Write today's date into `last-check`. If the network failed, don't write it, so the check runs again next time.
 
